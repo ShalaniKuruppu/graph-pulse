@@ -7,7 +7,9 @@ Rust solution for Ren's graph processing challenge. Reads a directed graph from 
 ```text
 graph-pulse/
 ├── Cargo.toml              # Rust project manifest
+├── Cargo.lock              # Locked dependency versions (no external crates)
 ├── Makefile                # build, test, verify targets
+├── .gitignore              # Ignores target/ build artifacts
 ├── graph_solution          # *nix entry point (auto-build + run)
 ├── graph_solution.cmd      # Windows entry point (auto-build + run)
 ├── src/
@@ -37,6 +39,12 @@ The first run builds a release binary to `target/release/graph-pulse`. Subsequen
 
 ## Run
 
+A single command builds (on first run) and executes the program — no separate compile step needed:
+
+```bash
+./graph_solution test_cases/graph1.csv
+```
+
 ### macOS / Linux
 
 ```bash
@@ -57,6 +65,16 @@ chmod +x graph_solution   # only needed once on *nix
 ```bash
 cargo build --release
 ./target/release/graph-pulse test_cases/graph1.csv
+```
+
+### Makefile (*nix)
+
+```bash
+make build    # cargo build --release
+make test     # cargo test
+make run      # build and run graph1
+make verify   # build and diff all test_cases outputs
+make clean    # cargo clean
 ```
 
 ## Output
@@ -124,6 +142,4 @@ Run each command and compare output to the matching `test_cases/graph*_output.tx
 
 For `graph3`, the provided `graph3_output.txt` matches **1** PageRank iteration, not **20**. This implementation follows the challenge spec (20 iterations), which also reproduces the README sink example (`pr_max: 0.649123`, `pr_min: 0.350877`).
 
-## Submit
 
-Zip the full repository and submit with your application, as described in the challenge instructions.
