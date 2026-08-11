@@ -1,0 +1,12 @@
+[package]
+name = "graph-pulse"
+version = "0.1.0"
+edition = "2021"
+description = "Ren graph processing challenge solution"
+
+[[bin]]
+name = "graph-pulse"
+path = "src/main.rs"
+
+[lib]
+path = "src/lib.rs"
