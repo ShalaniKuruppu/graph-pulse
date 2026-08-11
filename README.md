@@ -77,6 +77,12 @@ make verify   # build and diff all test_cases outputs
 make clean    # cargo clean
 ```
 
+### Reviewer setup
+
+Install Rust once from [rustup.rs](https://rustup.rs/). The `./graph_solution` wrapper
+automatically builds the release binary on first run — no manual `cargo build` needed.
+The Rust toolchain itself is not included in the repo.
+
 ## Output
 
 The program prints exactly five lines:
